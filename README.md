@@ -2,7 +2,22 @@
 
 Where is the AI API budget going, and how can it be reduced? An end-to-end analysis of 150,000 API requests using **PostgreSQL, Python (pandas, matplotlib) and Power BI**.
 
-![Dashboard overview](images/dashboard_overview.png)
+## Dashboard Preview
+
+### 1. Executive Overview
+![Overview](1_ai cost dashboad-1.png)
+
+### 2. Model Cost & Token Analysis
+![Models](2_ai cost dashboad-2.png)
+
+### 3. Department Budget & Spend
+![Departments](3_ai cost dashboad-3.png)
+
+### 4. Smart Routing Cost Savings
+![Savings](4_ai cost dashboad-4.png)
+
+### 5. API Reliability & Error Tracking
+![Reliability](5_ai cost dashboad-5.png)
 
 ## Business Problem
 
