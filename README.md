@@ -5,19 +5,19 @@ Where is the AI API budget going, and how can it be reduced? An end-to-end analy
 ## Dashboard Preview
 
 ### 1. Executive Overview
-![Overview](1_ai cost dashboad-1.png)
+![Overview](<ai cost dashboad-1.png>)
 
 ### 2. Model Cost & Token Analysis
-![Models](2_ai cost dashboad-2.png)
+![Models](<ai cost dashboad-2.png>)
 
 ### 3. Department Budget & Spend
-![Departments](3_ai cost dashboad-3.png)
+![Departments](<ai cost dashboad-3.png>)
 
 ### 4. Smart Routing Cost Savings
-![Savings](4_ai cost dashboad-4.png)
+![Savings](<ai cost dashboad-4.png>)
 
 ### 5. API Reliability & Error Tracking
-![Reliability](5_ai cost dashboad-5.png)
+![Reliability](<ai cost dashboad-5.png>)
 
 ## Business Problem
 
@@ -28,7 +28,7 @@ A company's AI API bill is far larger than its traffic suggests, and almost all 
 - 3 tables: `fact_logs` (request logs), `dim_users`, `dim_models`
 - 150,000 requests, 200 users, 5 departments, 5 models
 - Period: 4 Aug to 2 Nov 2026 (about 3 months)
-- Source: [add the dataset source here, for example Kaggle link or "synthetic practice dataset"]
+- Source: Synthetic practice dataset (simulated enterprise AI API logs)
 
 Cost is calculated per request as `prompt_tokens / 1000 * input_rate + completion_tokens / 1000 * output_rate`. Only successful requests (HTTP 200) are treated as billed.
 
@@ -65,42 +65,22 @@ Cost is calculated per request as `prompt_tokens / 1000 * input_rate + completio
 
 Start with a 2 to 4 week pilot on about 10% of opus traffic and track response quality and error rate before rolling out.
 
-## Dashboard
-
-A 5-page Power BI dashboard (Overview, Models, Departments, Savings, Reliability).
-
-![Savings page](images/dashboard_savings.png)
-
 ## Tools
 
 PostgreSQL, SQL (window functions, CTEs, views), Python (pandas, matplotlib, SQLAlchemy), Jupyter Notebook, Power BI (DAX)
 
 ## Repository Structure
 
-```
+```text
 ai-cost-analytics/
 ├── README.md
+├── ai cost dashboad-1.png
+├── ai cost dashboad-2.png
+├── ai cost dashboad-3.png
+├── ai cost dashboad-4.png
+├── ai cost dashboad-5.png
 ├── sql/
 │   └── ai_cost_analytics.sql
-├── notebooks/
-│   ├── 01_data_validation.ipynb
-│   └── 02_analysis_and_charts.ipynb
-└── images/
-```
-
-## How to Reproduce
-
-1. Load the three tables into PostgreSQL and run `sql/ai_cost_analytics.sql`.
-2. Run `notebooks/01_data_validation.ipynb` to check nulls, duplicates, invalid values and referential integrity.
-3. Run `notebooks/02_analysis_and_charts.ipynb` for the analysis and charts.
-
-The raw data is not included in this repository.
-
-## Limitations
-
-- Savings are **potential, not guaranteed**. The simulation assumes the cheaper model gives acceptable quality and uses the same token counts.
-- Prompt size is only a proxy for task difficulty, since a short prompt can still be a hard task.
-- Failed requests (429 and 500) are counted as zero cost. This should be confirmed with the provider.
-- The data covers about 3 months, and August and November are partial months, so daily averages were used for trends.
-- The `endpoint_type` column does not match the models (chat models appear on the embeddings endpoint), so no conclusions were drawn from it.
-- The dataset appears to be simulated, so real-world results may differ.
+└── notebooks/
+    ├── 01_data_validation.ipynb
+    └── 02_analysis_and_charts.ipynb
